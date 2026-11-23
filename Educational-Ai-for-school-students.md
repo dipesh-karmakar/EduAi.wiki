@@ -1,7 +1,6 @@
-Welcome to the EduAi wiki!
+# Welcome to the EduAi wiki!
 
-Setup
-# Git Wiki – Initial Setup & Daily Synchronization
+## Setup (Git Wiki – Initial Setup & Daily Synchronization)
 
 ## 1. Install Git and GitHub CLI
 
