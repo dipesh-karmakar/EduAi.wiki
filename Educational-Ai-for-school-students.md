@@ -130,3 +130,21 @@ search:
     - html
     - json
 ```
+
+### 5. NVIDIA CUDA compiler (nvcc)
+
+To check the nvcc is already installed on the machine
+```bash
+nvcc --version
+```
+
+If not present,
+```bash
+sudo apt install -y build-essential cmake ninja-build git python3-dev python3-venv
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
+sudo apt update
+sudo apt install -y cuda-toolkit-12-6
+export PATH=/usr/local/cuda-12.6/bin:$PATH
+nvcc --version
+```
