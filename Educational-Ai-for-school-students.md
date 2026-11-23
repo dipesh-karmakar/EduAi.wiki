@@ -1,6 +1,6 @@
 # Welcome to the EduAi wiki!
 
-## Setup (Git Wiki – Initial Setup & Daily Synchronization)
+## A. Git Setup (Git Wiki – Initial Setup & Daily Synchronization)
 
 Prerequisites (Existing setup of the auther)
 
@@ -67,7 +67,26 @@ git push -u origin main
 
 **Note:** Replace the example username, email and commit message with your actual details.
 
+## B. Tools installation, step by step
 
+### 1. Update the system
 
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y curl git python3-venv python3-pip
+```
+### 2. Install Docker Engine
+Do not use the snap version of Docker.
+
+```bash
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER
+```
+Log out and back in (or reboot), then check:
+
+```bash
+docker --version
+docker compose version
+```
 
 
