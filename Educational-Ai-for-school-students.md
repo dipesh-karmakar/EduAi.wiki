@@ -42,41 +42,7 @@ This creates a local copy of the `EduAi` repository.
 
 Execute the following commands whenever you want to synchronize your local changes with the GitHub repository.
 
-#### Step 1: Pull Latest Changes
-
-Fetch and merge the latest changes from the remote `main` branch.
-
-```bash
-git pull origin main
-```
-
-#### Step 2: Stage Changes
-
-Add all modified, new and deleted files to the staging area.
-
-```bash
-git add .
-```
-
-#### Step 3: Commit Changes
-
-Save the staged changes with a descriptive commit message.
-
-```bash
-git commit -m "Describe the changes you made"
-```
-
-#### Step 4: Push Changes to GitHub
-
-Upload your committed changes to the remote `main` branch.
-
-```bash
-git push -u origin main
-```
-
----
-
-### Daily Synchronization – Quick Reference
+#### Daily Synchronization – Quick Reference
 
 ```bash
 git pull origin main
