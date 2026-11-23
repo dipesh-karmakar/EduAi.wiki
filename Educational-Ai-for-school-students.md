@@ -106,3 +106,8 @@ sudo systemctl restart docker
 
 docker run --rm --gpus all ubuntu nvidia-smi
 ```
+
+### 3.To create the searxng and litellm folders in the project directory
+```bash
+mkdir -p searxng litellm
+```
