@@ -89,7 +89,7 @@ docker --version
 docker compose version
 ```
 
-### 3.Install the NVIDIA Container Toolkit
+### 3. Install the NVIDIA Container Toolkit
 
 ```bash
 curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
@@ -107,7 +107,7 @@ sudo systemctl restart docker
 docker run --rm --gpus all ubuntu nvidia-smi
 ```
 
-### 3.To create the searxng and litellm folders in the project directory
+### 4. To create the searxng and litellm folders in the project directory
 ```bash
 mkdir -p searxng litellm
 ```
