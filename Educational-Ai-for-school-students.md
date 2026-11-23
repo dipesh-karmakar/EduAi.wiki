@@ -2,6 +2,20 @@
 
 ## Setup (Git Wiki – Initial Setup & Daily Synchronization)
 
+Prerequisites (Existing setup of the auther)
+
+Hardware and OS:
+Ubuntu 24.04 with a working NVIDIA driver, 32 GB RAM, RTX 3060 12 GB. At least 100 GB free disk (models about 40 GB, container images about 15 GB, ComfyUI and Python packages about 10 GB, plus room to grow). Internet access for downloads (initial downloads total about 50 GB).
+
+To check the same :
+```bash
+lsb_release -a
+nvidia-smi# Ubuntu 24.04 # must show RTX 3060 and 12 GB
+df -h ~# free space
+free -h# RAM
+```
+
+
 ### 1. Install Git and GitHub CLI
 
 Update the package repository and install Git and GitHub CLI.
@@ -52,5 +66,8 @@ git push -u origin main
 ```
 
 **Note:** Replace the example username, email and commit message with your actual details.
+
+
+
 
 
