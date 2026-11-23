@@ -146,5 +146,6 @@ sudo dpkg -i cuda-keyring_1.1-1_all.deb
 sudo apt update
 sudo apt install -y cuda-toolkit-12-6
 export PATH=/usr/local/cuda-12.6/bin:$PATH
+echo 'export PATH=/usr/local/cuda-12.6/bin:$PATH' >> ~/.bashrc
 nvcc --version
 ```
