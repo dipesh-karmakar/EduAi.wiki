@@ -112,9 +112,7 @@ docker run --rm --gpus all ubuntu nvidia-smi
 mkdir -p searxng litellm
 ```
 
-Setting up SearXNG
-
-SSL key generation
+SSL key generation to setting up SearXNG
 ```bash
 openssl rand -hex 32
 ```
