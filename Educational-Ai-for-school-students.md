@@ -111,3 +111,24 @@ docker run --rm --gpus all ubuntu nvidia-smi
 ```bash
 mkdir -p searxng litellm
 ```
+
+Setting up SearXNG
+
+SSL key generation
+```bash
+openssl rand -hex 32
+```
+
+Now open searxng/settings.yml with nano or gedit and paste the following inside (replacing PASTE_THE_GENERATED_KEY_HERE with the key generated) and save the file
+
+```bash
+use_default_settings: true
+server:
+  secret_key: 'PASTE_THE_GENERATED_KEY_HERE'
+  limiter: false
+search:
+  safe_search: 2
+  formats:
+    - html
+    - json
+```
