@@ -9,10 +9,10 @@ Ubuntu 24.04 with a working NVIDIA driver, 32 GB RAM, RTX 3060 12 GB. At least 1
 
 To check the same :
 ```bash
-lsb_release -a	# Ubuntu 24.04
-nvidia-smi	# must show RTX 3060 and 12 GB
-df -h ~		# free space
-free -h		# RAM
+lsb_release -a    # Ubuntu 24.04
+nvidia-smi        # must show RTX 3060 and 12 GB
+df -h ~           # free space
+free -h           # RAM
 ```
 
 
