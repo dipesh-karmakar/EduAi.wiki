@@ -149,3 +149,16 @@ export PATH=/usr/local/cuda-12.6/bin:$PATH
 echo 'export PATH=/usr/local/cuda-12.6/bin:$PATH' >> ~/.bashrc
 nvcc --version
 ```
+
+### 6. Preparing (build) llama-cpp-python with CUDA support
+Upgrade pip, build llama-cpp-python[server] with CUDA support, and verify GPU offloading works.
+
+```bash
+cd <Local_Path>/EduAi
+python3 -m venv infer-venv
+source infer-venv/bin/activate
+
+pip install -U pip
+CMAKE_ARGS='-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=86' pip install --no-cache-dir 'llama-cpp-python[server] @ git+https://github.com/JamePeng/llama-cpp-python.git'
+python -c 'import llama_cpp; print(llama_cpp.llama_supports_gpu_offload())'
+```
