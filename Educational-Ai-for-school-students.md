@@ -162,3 +162,4 @@ pip install -U pip
 CMAKE_ARGS='-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=86' pip install --no-cache-dir 'llama-cpp-python[server] @ git+https://github.com/JamePeng/llama-cpp-python.git'
 python -c 'import llama_cpp; print(llama_cpp.llama_supports_gpu_offload())'
 ```
+After this step, CUDA GPU offloading should be ready.
