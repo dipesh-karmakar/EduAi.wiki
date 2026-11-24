@@ -164,7 +164,7 @@ python -c 'import llama_cpp; print(llama_cpp.llama_supports_gpu_offload())'
 ```
 After this step, CUDA GPU offloading should be ready.
 
-### 6. Downloading a test model and test
+### 7. Downloading a test model and test
 
 Install the Hugging Face download tool and download Qwen3-14B-GGUF (~9 GB) into the models/ folder.
 
@@ -174,3 +174,11 @@ hf download Qwen/Qwen3-14B-GGUF --include '*Q4_K_M.gguf' --local-dir /home/basil
 ```
 OR to download the model manually, Open https://huggingface.co/Qwen/Qwen3-14B-GGUF in browser, download the *Q4_K_M.gguf file (~9 GB), and save/move it into:
 <Local_Path>/EduAi/models/qwen3-14b/
+
+### 7. Check the GPU usage
+
+```bash
+watch -c gpustat --color
+```
+<img width="1487" height="126" alt="Screenshot from 2026-11-25 01-14-40" src="https://github.com/user-attachments/assets/f465b6f2-32eb-4215-bd65-d8e2f4c1fe4e" />
+
