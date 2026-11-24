@@ -163,3 +163,14 @@ CMAKE_ARGS='-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=86' pip install --no-cache
 python -c 'import llama_cpp; print(llama_cpp.llama_supports_gpu_offload())'
 ```
 After this step, CUDA GPU offloading should be ready.
+
+### 6. Downloading a test model and test
+
+Install the Hugging Face download tool and download Qwen3-14B-GGUF (~9 GB) into the models/ folder.
+
+```bash
+pip install -U 'huggingface_hub[cli]'
+hf download Qwen/Qwen3-14B-GGUF --include '*Q4_K_M.gguf' --local-dir /home/basilisk/Project_EduAi/Source/EduAi/models/qwen3-14b
+```
+OR to download the model manually, Open https://huggingface.co/Qwen/Qwen3-14B-GGUF in browser, download the *Q4_K_M.gguf file (~9 GB), and save/move it into:
+<Local_Path>/EduAi/models/qwen3-14b/
