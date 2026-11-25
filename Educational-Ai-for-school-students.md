@@ -190,6 +190,7 @@ out = llm.create_chat_completion(messages=[{'role': 'user', 'content': 'Who is C
 print(out['choices'][0]['message']['content'])
 ```
 ```bash
+source infer-venv/bin/activate # If not already in the virtual environment, because all the python packages been installed in the infer-venv
 python ./test/testModel.py
 ```
 
