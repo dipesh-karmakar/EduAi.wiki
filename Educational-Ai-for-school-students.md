@@ -251,6 +251,7 @@ services:
 Run docker containers directory to pull the images (one time) and start SearXNG, Qdrant, and Open WebUI in the background
 ```bash
 docker compose -f containers/docker-compose.yml up -d
+docker compose -f containers/docker-compose.yml down
 ```
 
 and check 
