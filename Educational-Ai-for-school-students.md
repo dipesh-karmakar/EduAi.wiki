@@ -175,7 +175,25 @@ hf download Qwen/Qwen3-14B-GGUF --include '*Q4_K_M.gguf' --local-dir /home/basil
 OR to download the model manually, Open https://huggingface.co/Qwen/Qwen3-14B-GGUF in browser, download the *Q4_K_M.gguf file (~9 GB), and save/move it into:
 <Local_Path>/EduAi/models/qwen3-14b/
 
-### 7. Check the GPU usage
+testModel.py
+```bash
+import glob
+from llama_cpp import Llama
+
+path = glob.glob('/home/basilisk/Project_EduAi/Source/EduAi/models/qwen3-14b/*Q4_K_M*.gguf')[0]
+
+llm = Llama(model_path=path, n_ctx=8192, n_gpu_layers=-1, flash_attn=True, verbose=False)
+
+# out = llm.create_chat_completion(messages=[{'role': 'user', 'content': 'Say hello in one sentence.'}], max_tokens=64,)
+out = llm.create_chat_completion(messages=[{'role': 'user', 'content': 'Who is Christopher Columbus? Kindly reply in 2 lines, no advertisement please'}])
+
+print(out['choices'][0]['message']['content'])
+```
+```bash
+python ./test/testModel.py
+```
+
+### 8. Check the GPU usage
 
 ```bash
 watch -c gpustat --color
