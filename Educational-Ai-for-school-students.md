@@ -175,7 +175,7 @@ hf download Qwen/Qwen3-14B-GGUF --include '*Q4_K_M.gguf' --local-dir /home/basil
 OR to download the model manually, Open https://huggingface.co/Qwen/Qwen3-14B-GGUF in browser, download the *Q4_K_M.gguf file (~9 GB), and save/move it into:
 <Local_Path>/EduAi/models/qwen3-14b/
 
-testModel.py
+Construct a testModel.py with the following test code to run the model and check the output
 ```bash
 import glob
 from llama_cpp import Llama
@@ -198,5 +198,10 @@ python ./test/testModel.py
 ```bash
 watch -c gpustat --color
 ```
+Example output
 <img width="1487" height="126" alt="Screenshot from 2026-11-25 01-14-40" src="https://github.com/user-attachments/assets/f465b6f2-32eb-4215-bd65-d8e2f4c1fe4e" />
+
+### 9. 
+
+
 
