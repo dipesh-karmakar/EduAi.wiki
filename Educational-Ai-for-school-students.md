@@ -258,3 +258,59 @@ and check
 docker compose -f containers/docker-compose.yml ps
 ```
 
+### 10. Download models
+
+The chat Model (Qwen3-VL 8B + Vision Encoder), the free Model (Qwen3 0.6B), the embedding Model (bge-m3 Q8_0)
+
+Make sure infer-venv is active, then run
+```bash
+hf download Qwen/Qwen3-VL-8B-Instruct-GGUF --include '*Q4_K_M.gguf' --include 'mmproj*F16.gguf' --local-dir ./models/qwen3-vl-8b
+hf download Qwen/Qwen3-0.6B-GGUF --include '*Q8_0.gguf' --local-dir ./models/qwen3-0.6b
+```
+
+### 11. Create infer/models.json
+
+```bash
+{
+  "host": "0.0.0.0",
+  "port": 8000,
+  "models": [
+    {
+      "model": "./models/qwen3-vl-8b/Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+      "model_alias": "chat",
+      "chat_format": "qwen3-vl",
+      "clip_model_path": "./models/qwen3-vl-8b/mmproj-Qwen3VL-8B-Instruct-F16.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 8192,
+      "flash_attn": true
+    },
+    {
+      "model": "./models/qwen3-14b/Qwen3-14B-Q4_K_M.gguf",
+      "model_alias": "deep",
+      "n_gpu_layers": -1,
+      "n_ctx": 8192,
+      "flash_attn": true
+    },
+    {
+      "model": "./models/bge-m3/bge-m3-q8_0.gguf",
+      "model_alias": "embedding",
+      "embedding": true,
+      "n_gpu_layers": -1
+    },
+    {
+      "model": "./models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+      "model_alias": "free",
+      "n_gpu_layers": 0,
+      "n_ctx": 512
+    }
+  ]
+}
+```
+
+### 12. Start the Inference Server Manually to Test
+
+With (infer-venv) active inside /home/basilisk/Project_EduAi/Source/EduAi, run:
+
+```bash
+python -m llama_cpp.server --config_file infer/models.json
+```
