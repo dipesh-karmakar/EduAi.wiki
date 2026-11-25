@@ -314,3 +314,40 @@ With (infer-venv) active inside /home/basilisk/Project_EduAi/Source/EduAi, run:
 ```bash
 python -m llama_cpp.server --config_file infer/models.json
 ```
+
+And to test the llama server, run the following command from another terminal
+```bash
+curl http://localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{"model": "chat", "messages": [{"role": "user", "content": "Who is Christopher Columbus? Kindly reply in 2 lines, no additional response and no advertisement please, I just need the answer from a third person perspective."}], "max_tokens": 100}'
+```
+
+Note: In the llama_cpp.server version 0.4.8, support for "qwen3-vl" is not available. Kindly apply fix to make it work OR use other models like "Gemma 3 12B" / "Qwen2.5-VL 7B" models.
+File location - /<Local-Path>/EduAi/infer-venv/lib/python3.12/site-packages/llama_cpp/server/model.py
+
+```bash
++        elif settings.chat_format == "qwen3-vl":
++            assert settings.clip_model_path is not None, "clip model not found"
++            if settings.hf_model_repo_id is not None:
++                chat_handler = (
++                    llama_cpp.llama_chat_format.Qwen3VLChatHandler.from_pretrained(
++                        repo_id=settings.hf_model_repo_id,
++                        filename=settings.clip_model_path,
++                        verbose=settings.verbose,
++                    )
++                )
++            else:
++                chat_handler = llama_cpp.llama_chat_format.Qwen3VLChatHandler(
++                    clip_model_path=settings.clip_model_path, verbose=settings.verbose
++                )
+         elif settings.chat_format == "qwen2.5-vl":
+             assert settings.clip_model_path is not None, "clip model not found"
+             if settings.hf_model_repo_id is not None:
+```
+
+and, 
+File location - /<Local-Path>/EduAi/infer-venv/lib/python3.12/site-packages/llama_cpp/llama_types.py
+
+```bash
+Line 112:
+#refusal: Optional[str]
+refusal: NotRequired[Optional[str]]
+```
