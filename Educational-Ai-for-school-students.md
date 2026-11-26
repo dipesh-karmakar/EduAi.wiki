@@ -170,17 +170,17 @@ Install the Hugging Face download tool and download Qwen3-14B-GGUF (~9 GB) into 
 
 ```bash
 pip install -U 'huggingface_hub[cli]'
-hf download Qwen/Qwen3-14B-GGUF --include '*Q4_K_M.gguf' --local-dir /home/basilisk/Project_EduAi/Source/EduAi/models/qwen3-14b
+hf download Qwen/Qwen3-14B-GGUF --include '*Q4_K_M.gguf' --local-dir /<Local_Path>/EduAi/models/qwen3-14b
 ```
 OR to download the model manually, Open https://huggingface.co/Qwen/Qwen3-14B-GGUF in browser, download the *Q4_K_M.gguf file (~9 GB), and save/move it into:
-<Local_Path>/EduAi/models/qwen3-14b/
+/<Local_Path>/EduAi/models/qwen3-14b/
 
 Construct a testModel.py with the following test code to run the model and check the output
 ```bash
 import glob
 from llama_cpp import Llama
 
-path = glob.glob('/home/basilisk/Project_EduAi/Source/EduAi/models/qwen3-14b/*Q4_K_M*.gguf')[0]
+path = glob.glob('/<Local_Path>/EduAi/models/qwen3-14b/*Q4_K_M*.gguf')[0]
 
 llm = Llama(model_path=path, n_ctx=8192, n_gpu_layers=-1, flash_attn=True, verbose=False)
 
@@ -310,7 +310,7 @@ hf download Qwen/Qwen3-0.6B-GGUF --include '*Q8_0.gguf' --local-dir ./models/qwe
 
 ### 12. Start the Inference Server Manually to Test
 
-With (infer-venv) active inside /home/basilisk/Project_EduAi/Source/EduAi, run:
+With (infer-venv) active inside /<Local_Path>/EduAi, run:
 
 ```bash
 python -m llama_cpp.server --config_file infer/models.json
