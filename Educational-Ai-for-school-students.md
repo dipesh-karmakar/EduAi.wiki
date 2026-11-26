@@ -380,4 +380,9 @@ if __name__ == "__main__":
 and, test the same,
 ```bash
 python infer/run_server.py --config_file infer/models.json
+
+it should have same output as,
+
+python -m llama_cpp.server --config_file infer/models.json
+
 ```
