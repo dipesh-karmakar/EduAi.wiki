@@ -259,7 +259,7 @@ and check
 docker compose -f containers/docker-compose.yml ps
 ```
 
-### 10. Download models
+### 11. Download models
 
 The chat Model (Qwen3-VL 8B + Vision Encoder), the free Model (Qwen3 0.6B), the embedding Model (bge-m3 Q8_0)
 
@@ -269,7 +269,7 @@ hf download Qwen/Qwen3-VL-8B-Instruct-GGUF --include '*Q4_K_M.gguf' --include 'm
 hf download Qwen/Qwen3-0.6B-GGUF --include '*Q8_0.gguf' --local-dir ./models/qwen3-0.6b
 ```
 
-### 11. Create infer/models.json
+### 12. Create infer/models.json
 
 ```bash
 {
@@ -308,7 +308,7 @@ hf download Qwen/Qwen3-0.6B-GGUF --include '*Q8_0.gguf' --local-dir ./models/qwe
 }
 ```
 
-### 12. Start the Inference Server Manually to Test
+### 13. Start the Inference Server Manually to Test
 
 With (infer-venv) active inside /<Local_Path>/EduAi, run:
 
@@ -387,7 +387,7 @@ python -m llama_cpp.server --config_file infer/models.json
 
 ```
 
-### 13. Create infer/Dockerfile
+### 14. Create infer/Dockerfile
 
 Create the dockerfile at /<Local-Path>/EduAi/infer/Dockerfile
 ```bash
@@ -439,4 +439,14 @@ Build and Start the Docker Stack
 
 ```bash
 docker compose -f containers/docker-compose.yml up -d --build #(one time to generate the docker image)
+```
+
+### 15. What is engine?
+engine is the brain of your chatbot (a lightweight Python FastAPI service on port 9000). Open WebUI sends every student message to engine, which runs the following step flow:
+```bash
+Reads photos using Qwen3-VL (via your infer container)
+Searches your textbooks in Qdrant
+Searches the web via SearXNG if textbooks don't cover it
+Requests an illustration from ComfyUI if needed
+Recomputes maths (simpleeval), checks claims against sources, and checks reading level (textstat) before replying.
 ```
