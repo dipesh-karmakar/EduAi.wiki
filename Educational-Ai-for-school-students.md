@@ -581,3 +581,62 @@ Add comfyui to containers/docker-compose.yml
     ports:
       - 127.0.0.1:8188:8188
 ```
+
+### 18. Download the FLUX unet, clip and ae.safetensors models
+```bash
+./infer-venv/bin/hf download city96/FLUX.1-schnell-gguf --include '*Q4_K_S.gguf' --local-dir ./models/comfyui/unet
+./infer-venv/bin/hf download comfyanonymous/flux_text_encoders --include 'clip_l.safetensors' --include 't5xxl_fp8_e4m3fn.safetensors' --local-dir ./models/comfyui/clip
+./infer-venv/bin/hf download black-forest-labs/FLUX.1-schnell --include 'ae.safetensors' --local-dir ./models/comfyui/vae
+```
+
+### 19. Test Generating One Image in ComfyUI
+```bash
+Open http://localhost:8188 in your browser (if it was already open, refresh the page so it sees the newly downloaded model files).
+
+Click Workflow → Browse Templates → pick the FLUX.1 schnell template.
+
+Swap the diffusion model loader for the GGUF loader:
+    Delete the default Load Diffusion Model node.
+    Double-click the canvas, search Unet Loader (GGUF), add it, select flux1-schnell-Q4_K_S.gguf, and connect its MODEL output to the same node the old loader connected to.
+
+Verify the other two loaders point to your downloaded files:
+    DualCLIPLoader: clip_l.safetensors and t5xxl_fp8_e4m3fn.safetensors (type: flux)
+    Load VAE: ae.safetensors
+
+Click Run (or Queue) and wait for one test image to appear.
+```
+
+### 19. Create engine/config.yaml (See the git source)
+### 20. Create engine/components/__init__.py (See the git source)
+### 21. Create engine/components/llm.py (See the git source)
+### 22. Create engine/components/retriever.py (See the git source)
+### 23. Create engine/components/websearch.py (See the git source)
+### 24. Create engine/components/imagegen.py (See the git source)
+### 25. Create engine/components/verifier.py (See the git source)
+### 26. Create engine/pipeline.py (See the git source)
+### 27. Create engine/main.py (See the git source)
+
+### 28. Add engine to containers/docker-compose.yml
+```bash
+  engine:
+    build: ../engine
+    container_name: engine
+    restart: unless-stopped
+    volumes:
+      - ../engine:/app
+      - ../workflows:/app/workflows:ro
+    ports:
+      - 127.0.0.1:9000:9000
+    depends_on:
+      - infer
+      - qdrant
+      - searxng
+      - comfyui
+```
+
+### 29. Build engine and Start the Full Stack
+```bash
+docker compose -f containers/docker-compose.yml up -d --build
+```
+
+### 30. Final Setup Step: Connect via Open WebUI (http://localhost:3000)
